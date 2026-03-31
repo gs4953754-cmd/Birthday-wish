@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Memories ❤️</title>
+  <style>
+    /* Baby pink background */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: monospace;
+      text-align: center;
+      color: #800000; /* dark red for visibility */
+      overflow-x: hidden;
+      background-color: #ffc0cb; /* baby pink */
+    }
+
+    /* Buttons style */
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: rgba(255, 0, 100, 0.7);
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Heart animation */
+    @keyframes hearts {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-500px) scale(1.5); opacity: 0; }
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: hearts 3s ease-in infinite;
+      pointer-events: none;
+    }
+
+    /* Message text */
+    #msg {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-top: 20px;
+      color: #800000; /* matches body text */
+    }
+  </style>
+</head>
+<body>
+
+<h2>⚠️ OUR ROMANTIC MEMORY ACCESS ❤️</h2>
+<p>Tap each memory to reveal it…</p>
+
+<!-- Memory buttons -->
+<button onclick="openLink('https://drive.google.com/file/d/1iyw7eJN-evZ0x6wk26YBi1cwFhNSR7gk/preview')">
+1. Our first message
+</button><br>
+
+<button onclick="openLink('https://drive.google.com/file/d/1Pz14t8_ZK8oYJI2R0w-GXgJANr68MNNr/preview')">
+2. Our first video call
+</button><br>
+
+<button onclick="openLink('https://drive.google.com/file/d/1PZlOWkWXd8ZGFi4f8Utm_YKrs4OOi33_/preview')">
+3. My first birthday with you
+</button><br>
+
+<button onclick="openLink('https://drive.google.com/file/d/1qo_uV-_-bTBPhSPGiZxoCH07IRZ9PBZ9/preview')">
+4. Our first meeting after engagement
+</button><br>
+
+<button onclick="finalMemory()">
+5. Today… your birthday ❤️
+</button><br><br>
+
+<p id="msg"></p>
+
+<script>
+  // Open memory photos
+  function openLink(link) {
+    window.open(link, '_blank');
+    document.getElementById("msg").innerHTML = "Memory unlocked ❤️";
+  }
+
+  // Final birthday memory with playful/teasy note
+  function finalMemory() {
+    window.open('https://drive.google.com/file/d/1kRKJ9EJR8yxybRmf8pjbohT4qnVBl0a3/preview', '_blank');
+
+    document.getElementById("msg").innerHTML = `
+      <b>
+        🎉 Happy Birthday❤️<br><br>
+        Can you believe it all started with our first message… and yes, <i>without even asking our parents</i>? Naughty, right? 😉<br>
+        I still remember our first video call — I was a little nervous, and you called me out on it. Yes, I <i>was</i> nervous… but it made me smile so much! 😏<br>
+        That cute note you shared on my birthday story? I still can’t stop thinking about it. I loved it… you know it. 😍<br>
+        After all the difficulties, we finally managed to meet <b>just the two of us</b>. Thanks again to Aman Didi for helping us pull it off! 😅<br>
+        And here we are today… celebrating <b>your special day</b> . Look at us! From sneaky messages to magical moments, every memory with you is special 💖 Happy Birthday again, see you soon💖
+      </b>
+    `;
+  }
+
+  // Floating hearts animation
+  const colors = ["#ff4d4d", "#ff66cc", "#ff99cc", "white"];
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.textContent = "❤️";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
